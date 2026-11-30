@@ -86,6 +86,7 @@ integration tests use it.
 | `filter-drv-closures` | `false` | Apply the upstream filter to registered derivation closures; requires `upstream-cache-filter`. Use `hestia prefetch` for bulk closure fetching. |
 | `read-only` | `false` | Substitute from the cache but never write to it (no post-build-hook, no drain). |
 | `no-closure` | `false` | Cache built paths only, without their runtime closure. |
+| `branch` | `$GITHUB_REF_NAME` | Branch part of the job's root, `<branch>-<system>`; gives a second workflow on the same branch a root of its own. |
 
 ## Garbage collection
 

@@ -371,6 +371,10 @@ function serveFlags() {
   if (readOnly()) {
     flags.push('--read-only');
   }
+  const branch = getInput('branch');
+  if (branch) {
+    flags.push('--branch', branch);
+  }
   const waitManifestVersion = getInput('wait-manifest-version');
   if (waitManifestVersion && waitManifestVersion !== '0') {
     flags.push('--wait-manifest-version', waitManifestVersion);

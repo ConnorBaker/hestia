@@ -195,6 +195,11 @@ Matrix jobs of one workflow run share their root: their closures are
 unioned, however far apart the jobs finish. A new run replaces the root, so
 old closures become collectable.
 
+That includes a run of another workflow on the same branch: a scheduled
+workflow writing on `main` replaces the root CI wrote there, and the other
+way around. To keep both alive, give one of them a root of its own with the
+action's `branch` input (e.g. `branch: main-nightly`).
+
 Pull requests get their own roots (`123/merge-x86_64-linux`), so a PR cannot
 evict paths the default branch still needs. Roots that stop being updated
 (merged PRs, deleted branches) expire after `--root-ttl` (14 days by
@@ -221,6 +226,7 @@ All inputs are optional; the defaults work for the quick start above.
 | `filter-drv-closures` | `false` | Apply the upstream filter to registered derivation closures; requires `upstream-cache-filter`. Use `hestia prefetch` for bulk closure fetching. |
 | `read-only` | `false` | Substitute from the cache but never write to it (no post-build-hook, no drain). |
 | `no-closure` | `false` | Cache built paths only, without their runtime closure. |
+| `branch` | `$GITHUB_REF_NAME` | Branch part of the job's root (see [Roots](#roots)). |
 
 The GC workflow takes one input: `dry-run` (plan only, delete nothing); see
 [`.github/workflows/gc.yml`](.github/workflows/gc.yml).

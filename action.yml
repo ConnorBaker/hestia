@@ -83,6 +83,13 @@ inputs:
       stay on upstream caches).
     required: false
     default: "false"
+  branch:
+    description: >
+      Branch part of this job's root, `<branch>-<system>` (default: the ref
+      name). A run replaces its root, so a second workflow writing on the
+      same branch replaces the first's; give one of them a name of its own.
+    required: false
+    default: ""
   wait-manifest-version:
     description: >
       Wait up to 60s at daemon startup until the cache manifest has at least
